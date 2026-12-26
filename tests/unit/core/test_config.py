@@ -69,6 +69,13 @@ class TestInit(testtools.TestCase):
             utils.ConfigError, f.name, config.BanditConfig, f.name
         )
 
+    def test_yaml_non_mapping_rejected(self):
+        # Empty, scalar, or sequence YAML configs must raise ConfigError
+        # rather than failing with TypeError in validate().
+        for content in ("", "123", "- profiles"):
+            f = self.useFixture(TempFile(content))
+            self.assertRaises(utils.ConfigError, config.BanditConfig, f.name)
+
 
 class TestGetOption(testtools.TestCase):
     def setUp(self):
