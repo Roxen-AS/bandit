@@ -56,16 +56,19 @@ def yaml_load(context):
 
     qualname_list = qualname.split(".")
     func = qualname_list[-1]
-    if all(
+    if "yaml" not in qualname_list:
+        return
+
+    is_unsafe_func = func in ("unsafe_load", "unsafe_load_all")
+    is_unsafe_load = func in ("load", "load_all") and all(
         [
-            "yaml" in qualname_list,
-            func == "load",
             not context.check_call_arg_value("Loader", "SafeLoader"),
             not context.check_call_arg_value("Loader", "CSafeLoader"),
             not context.get_call_arg_at_position(1) == "SafeLoader",
             not context.get_call_arg_at_position(1) == "CSafeLoader",
         ]
-    ):
+    )
+    if is_unsafe_func or is_unsafe_load:
         return bandit.Issue(
             severity=bandit.MEDIUM,
             confidence=bandit.HIGH,

@@ -20,9 +20,14 @@ def test_json_load():
     j = json.load("{}")
 
 yaml.load("{}", Loader=yaml.Loader)
+yaml.unsafe_load("{}")
+yaml.unsafe_load_all("{}")
+yaml.load_all("{}", Loader=yaml.Loader)
 
 # no issue should be found
 yaml.load("{}", SafeLoader)
 yaml.load("{}", yaml.SafeLoader)
 yaml.load("{}", CSafeLoader)
 yaml.load("{}", yaml.CSafeLoader)
+yaml.load_all("{}", SafeLoader)
+yaml.load_all("{}", Loader=yaml.CSafeLoader)
